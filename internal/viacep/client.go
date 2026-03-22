@@ -25,7 +25,7 @@ type Address struct {
 
 type viaCEPResponse struct {
 	City string `json:"localidade"`
-	Erro bool   `json:"erro"`
+	Erro any    `json:"erro"`
 }
 
 // Lookup queries the ViaCEP API for the given CEP.
@@ -64,7 +64,7 @@ func Lookup(ctx context.Context, cep string) (*Address, error) {
 		return nil, err
 	}
 
-	if data.Erro {
+	if data.Erro != nil {
 		span.SetAttributes(attribute.Bool("not_found", true))
 		return nil, ErrNotFound
 	}
